@@ -2,16 +2,20 @@
 require('dotenv').config();
 const express = require('express');
 const connectDB = require('./config/db');
+const authRouter = require('./routes/authRouter');
 const taskRoutes = require('./routes/taskRoutes');
-
-const app = express();
+const authMiddleware = require('./middleware/auth');
 
 // Global JSON Middleware
+const app = express();
 app.use(express.json());
 
 app.get('/', (req, res) => {
     res.send('API is running...');
 });
+
+// Auth Routes
+app.use('/api/auth',authMiddleware, authRouter);
 
 // Task Routes
 app.use('/api/tasks', taskRoutes);
